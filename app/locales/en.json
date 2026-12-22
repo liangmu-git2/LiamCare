@@ -32,7 +32,41 @@
     "inhale": "Inhale",
     "exhale": "Exhale",
     "healthTipWithText": "Lower-back tip: {{text}}",
-    "sessionBadge": "Break {{count}} today"
+    "sessionBadge": "Break {{count}} today",
+    "cute": {
+      "remaining": "Break countdown",
+      "elapsed": "Time on your feet",
+      "miniBreak": "MINI BREAK",
+      "longBreak": "LONG BREAK",
+      "breatheNote": "Follow the circle and breathe slowly",
+      "stretchNote": "Take your time and move a little",
+      "doneMini": "I am on my feet",
+      "doneLong": "I feel rested",
+      "doneManual": "Finish this break",
+      "postpone": "Wait {{minutes}} more min",
+      "skip": "Skip this time",
+      "tipLabel": "Back-care tip",
+      "goalTitle": "Today's goal",
+      "goalText": "{{count}} breaks taken today — every one counts",
+      "themes": {
+        "mochi": {
+          "headline": "Up you get — give your back a hug",
+          "sub": "The little mochi saved its softest pillow for you. Stand up and stretch."
+        },
+        "mint": {
+          "headline": "Bearly awake? Time to stretch",
+          "sub": "Stand up, rise onto your toes and let your back unwind."
+        },
+        "bunny": {
+          "headline": "The stars are blinking — time to move",
+          "sub": "Stretch with the little bunny, then take a peek at the moon."
+        },
+        "cat": {
+          "headline": "Meow — time to get up and move",
+          "sub": "Stretch along with the kitty and shake off that stiff back."
+        }
+      }
+    }
   },
   "preferences": {
     "title": "LiamCare Preferences",
@@ -121,7 +155,29 @@
       "bgCustom": "Custom image",
       "bgNone": "Classic colours",
       "bgChooseCustom": "Choose local image…",
-      "bgHint": "The rest screen uses the selected background with an overlay so text stays readable."
+      "bgHint": "“Match cute theme” shows the themed artwork. You can also pick a built-in photo, a custom image or classic colours.",
+      "cuteThemes": "Cute themes",
+      "cuteThemesHint": "Pick a little companion for your back-care breaks. The rest screen and preferences will dress up together.",
+      "cuteClassic": "Classic colours",
+      "cuteEn": {
+        "mochi": "Mochi Cloud",
+        "mint": "Minty Bear",
+        "bunny": "Moon Bunny",
+        "cat": "Peach Paw"
+      },
+      "cuteName": {
+        "mochi": "Mochi Cloud",
+        "mint": "Minty Bear",
+        "bunny": "Moon Bunny",
+        "cat": "Peach Paw"
+      },
+      "cuteDesc": {
+        "mochi": "Creamy apricot with a soft rice-cake buddy hugging a back pillow.",
+        "mint": "Mint green and creamy white with a stretching bear that is easy on the eyes.",
+        "bunny": "Indigo night sky, moonlight yellow and a star-hugging bunny for dark-mode fans.",
+        "cat": "Peach orange and milk white with a playful kitty to brighten your afternoon."
+      },
+      "bgTheme": "Match cute theme"
     },
     "about": {
       "tagline": "Your back has a caring companion",

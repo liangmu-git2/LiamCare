@@ -32,6 +32,7 @@ import StatusMessages from './utils/statusMessages.js'
 import DisplayManager from './utils/displayManager.js'
 import { BUILTIN_BACKGROUNDS, resolveBackgroundChoice, findBackground } from './utils/backgrounds.js'
 import { pickHealthTip } from './utils/healthTips.js'
+import { normalizeCuteTheme } from './utils/cuteThemes.js'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = dirname(__filename)
@@ -386,6 +387,16 @@ async function initialize (isAppStart = true) {
     settings.set('openAtLogin', await autostartManager.autoLaunchStatus())
     settings.set('_migratedOpenAtLogin', true)
     log.info('LiamCare: Migrated to openAtLogin')
+  }
+
+  if (!settings.get('_migratedCuteTheme')) {
+    // Existing users on the default "random" wallpaper get the new theme artwork
+    // so the selected cute theme is visible right away; explicit photo choices stay.
+    if (settings.get('breakBackground') === 'random') {
+      settings.set('breakBackground', 'theme')
+    }
+    settings.set('_migratedCuteTheme', true)
+    log.info('LiamCare: Migrated to cute theme')
   }
 
   const currentAutostartValue = await autostartManager.autoLaunchStatus()
@@ -1245,13 +1256,14 @@ function resolveBreakBackgroundUrl () {
 }
 
 function breakExtras () {
-  const sessionCount = getBreakStats().todayCount + 1
+  const stats = getBreakStats()
   return {
     backgroundUrl: resolveBreakBackgroundUrl(),
     breathingGuide: settings.get('breathingGuideEnabled'),
     healthTip: settings.get('healthTipsEnabled') ? pickHealthTip() : '',
-    sessionCount,
-    sessionLabel: i18next.t('break.sessionBadge', { count: sessionCount })
+    sessionCount: stats.todayCount + 1,
+    todayCount: stats.todayCount,
+    sessionLabel: i18next.t('break.sessionBadge', { count: stats.todayCount + 1 })
   }
 }
 
@@ -1625,6 +1637,10 @@ ipcMain.on('save-setting', function (event, key, value) {
   if (key === 'breakHealthMode' && !value) {
     danger = 0
     log.info('LiamCare: danger reset after disabling breakHealthMode')
+  }
+
+  if (key === 'cuteTheme') {
+    value = normalizeCuteTheme(value)
   }
 
   settings.set(key, value)

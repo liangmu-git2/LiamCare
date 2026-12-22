@@ -315,6 +315,19 @@
 
   <div class="theme hidden">
     <div class="theme-grid">
+      <section class="pref-card cute-theme-section">
+        <div class="cute-theme-head">
+          <div>
+            <h3 class="card-title" data-i18next="preferences.theme.cuteThemes"></h3>
+            <p class="cute-theme-hint" data-i18next="preferences.theme.cuteThemesHint"></p>
+          </div>
+          <label class="cute-classic-toggle" for="cuteThemeClassic">
+            <input type="radio" name="cuteTheme" value="classic" id="cuteThemeClassic">
+            <span class="cute-classic-pill" data-i18next="preferences.theme.cuteClassic"></span>
+          </label>
+        </div>
+        <div class="cute-theme-grid" id="cuteThemeGrid"></div>
+      </section>
       <section class="pref-card theme-card">
         <h3 class="card-title" data-i18next="preferences.theme.appearance"></h3>
         <div class="appearance-grid">
@@ -405,6 +418,13 @@
       <section class="pref-card theme-bg-section">
         <h3 class="card-title theme-bg-heading" data-i18next="preferences.theme.background"></h3>
         <div class="bg-grid">
+          <label class="bg-option">
+            <input type="radio" name="breakBackground" value="theme" id="bgTheme">
+            <span class="bg-thumb bg-thumb-theme">
+              <i></i><i></i><i></i><i></i>
+            </span>
+            <span class="bg-name" data-i18next="preferences.theme.bgTheme"></span>
+          </label>
           <label class="bg-option">
             <input type="radio" name="breakBackground" value="random" id="bgRandom">
             <span class="bg-thumb bg-thumb-random"></span>

@@ -32,7 +32,41 @@
     "inhale": "吸气",
     "exhale": "呼气",
     "healthTipWithText": "护腰小贴士：{{text}}",
-    "sessionBadge": "今日第 {{count}} 次起身"
+    "sessionBadge": "今日第 {{count}} 次起身",
+    "cute": {
+      "remaining": "休息倒计时",
+      "elapsed": "已经活动",
+      "miniBreak": "MINI BREAK",
+      "longBreak": "LONG BREAK",
+      "breatheNote": "跟着圆圈慢慢呼吸",
+      "stretchNote": "慢慢来，先活动一下",
+      "doneMini": "我站起来啦",
+      "doneLong": "我休息好啦",
+      "doneManual": "完成本次休息",
+      "postpone": "再等 {{minutes}} 分钟",
+      "skip": "跳过这次",
+      "tipLabel": "护腰小贴士",
+      "goalTitle": "今日小目标",
+      "goalText": "已起身 {{count}} 次，每一次都算数",
+      "themes": {
+        "mochi": {
+          "headline": "起来，抱抱你的腰",
+          "sub": "小团子把最软的枕头留给你啦，站起来伸个懒腰吧。"
+        },
+        "mint": {
+          "headline": "小熊喊你伸个懒腰",
+          "sub": "站起来，踮踮脚，让腰背松一松。"
+        },
+        "bunny": {
+          "headline": "星星眨眨眼，起来动一动",
+          "sub": "和小兔一起伸个懒腰，再去窗边看看月亮吧。"
+        },
+        "cat": {
+          "headline": "喵～该起身活动啦",
+          "sub": "跟猫猫一起伸个大懒腰，腰背就不酸啦。"
+        }
+      }
+    }
   },
   "preferences": {
     "title": "LiamCare 偏好设置",
@@ -122,7 +156,29 @@
       "bgCustom": "自定义图片",
       "bgNone": "经典主题色",
       "bgChooseCustom": "选择本地图片…",
-      "bgHint": "休息画面会显示所选背景，并自动加蒙层保证文字清晰。"
+      "bgHint": "「跟随可爱主题」会展示主题插画底色；也可以选择内置照片背景、自定义图片或经典纯色。",
+      "cuteThemes": "可爱主题",
+      "cuteThemesHint": "挑一套陪你一起护腰的小可爱，休息画面和偏好设置会一起换装。",
+      "cuteClassic": "经典配色",
+      "cuteEn": {
+        "mochi": "Mochi Cloud",
+        "mint": "Minty Bear",
+        "bunny": "Moon Bunny",
+        "cat": "Peach Paw"
+      },
+      "cuteName": {
+        "mochi": "奶油团子",
+        "mint": "薄荷小熊",
+        "bunny": "星空兔兔",
+        "cat": "蜜桃猫猫"
+      },
+      "cuteDesc": {
+        "mochi": "奶油杏子底色，抱着小腰枕的软糯团子，甜而不腻。",
+        "mint": "薄荷奶绿配奶油白，举手伸懒腰的小熊，清爽护眼。",
+        "bunny": "靛蓝夜空与月光黄，抱着星星的兔兔，适合深色模式。",
+        "cat": "蜜桃橘与牛奶白，头顶水蜜桃的猫猫，元气又俏皮。"
+      },
+      "bgTheme": "跟随可爱主题"
     },
     "about": {
       "tagline": "你的腰，它在乎 · 体贴护腰的休息提醒",

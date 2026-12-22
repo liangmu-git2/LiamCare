@@ -1,9 +1,38 @@
+import { CUTE_FACES, CUTE_THEMES, isCuteThemeId, normalizeCuteTheme } from './utils/cuteThemes.js'
 import { setSameWidths } from './utils/sameWidths.js'
 import HtmlTranslate from './utils/htmlTranslate.js'
 
 import './platform.js'
 
 let eventsAttached = false
+
+function renderCuteThemePicker () {
+  const grid = document.querySelector('#cuteThemeGrid')
+  if (!grid) return
+  grid.innerHTML = CUTE_THEMES.map(theme => `
+    <label class="cute-theme-tile" data-cute-tile="${theme.id}" style="--tile-bg:${theme.previewBg};--tile-accent:${theme.previewAccent};--tile-soft:${theme.previewSoft};--tile-ink:${theme.previewInk};--tile-line:${theme.previewLine}">
+      <input type="radio" name="cuteTheme" value="${theme.id}" id="cuteTheme-${theme.id}">
+      <span class="cute-tile-frame">
+        <span class="cute-tile-preview">
+          <span class="cute-tile-deco a"></span>
+          <span class="cute-tile-deco b"></span>
+          <span class="cute-tile-face">${CUTE_FACES[theme.id] || ''}</span>
+          <span class="cute-tile-check">✓</span>
+        </span>
+        <span class="cute-tile-meta">
+          <span class="cute-tile-en" data-i18next="preferences.theme.cuteEn.${theme.id}"></span>
+          <b class="cute-tile-name" data-i18next="preferences.theme.cuteName.${theme.id}"></b>
+          <span class="cute-tile-desc" data-i18next="preferences.theme.cuteDesc.${theme.id}"></span>
+          <span class="cute-tile-palette">${theme.palette.map(color => `<i style="background:${color}"></i>`).join('')}</span>
+        </span>
+      </span>
+    </label>`).join('')
+}
+
+function applyPreferencesCuteTheme (theme) {
+  const selected = isCuteThemeId(theme) ? theme : 'classic'
+  document.body.dataset.cuteTheme = selected
+}
 
 window.onload = async (e) => {
   const settings = await window.settings.currentSettings()
@@ -21,6 +50,7 @@ window.onload = async (e) => {
     })
   }
 
+  renderCuteThemePicker()
   new HtmlTranslate(document).translate()
   setTimeout(() => { eventsAttached = true }, 500)
 
@@ -203,12 +233,38 @@ window.onload = async (e) => {
     }
   })
 
+  const cuteThemeRadios = [...document.querySelectorAll('input[name="cuteTheme"]')]
+  const activeCuteTheme = normalizeCuteTheme(settings.cuteTheme)
+  cuteThemeRadios.forEach(radio => {
+    radio.checked = radio.value === activeCuteTheme
+  })
+  applyPreferencesCuteTheme(activeCuteTheme)
+  if (!eventsAttached) {
+    cuteThemeRadios.forEach(radio => {
+      radio.addEventListener('change', () => {
+        if (radio.checked) applyPreferencesCuteTheme(radio.value)
+      })
+    })
+    // Choosing a classic colour is an explicit switch back to the classic look.
+    document.querySelectorAll('input[name="mainColor"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        if (!radio.checked) return
+        const classicRadio = document.querySelector('#cuteThemeClassic')
+        if (classicRadio && !classicRadio.checked) {
+          classicRadio.checked = true
+          window.settings.saveSettings('cuteTheme', 'classic')
+          applyPreferencesCuteTheme('classic')
+        }
+      })
+    })
+  }
+
   const backgroundRadios = [...document.querySelectorAll('input[name="breakBackground"]')]
   const customBackgroundRadio = document.querySelector('#bgCustom')
   const customBackgroundThumb = document.querySelector('#customBackgroundThumb')
   const chooseCustomBackgroundButton = document.querySelector('#chooseCustomBackground')
   let hasCustomBackground = false
-  let lastBackgroundChoice = settings.breakBackground === 'custom' ? 'random' : (settings.breakBackground || 'random')
+  let lastBackgroundChoice = settings.breakBackground === 'custom' ? 'theme' : (settings.breakBackground || 'theme')
   const selectBackgroundRadio = (value) => {
     const radio = backgroundRadios.find(item => item.value === value)
     if (radio) radio.checked = true
@@ -227,7 +283,7 @@ window.onload = async (e) => {
     }
   })
   if (!backgroundRadios.some(radio => radio.checked)) {
-    selectBackgroundRadio(settings.breakBackground || 'random')
+    selectBackgroundRadio(settings.breakBackground || 'theme')
   }
   const pickCustomBackground = async () => {
     const dataUrl = await window.stretchly.chooseCustomBackground()

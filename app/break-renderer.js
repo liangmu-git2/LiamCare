@@ -1,6 +1,8 @@
 import HtmlTranslate from './utils/htmlTranslate.js'
 import applyBreakHealthEffect from './utils/breakHealthEffect.js'
 import { applyBreakBackground, applyBreakExtras } from './utils/breakVisuals.js'
+import { initCuteBreak } from './utils/cuteBreak.js'
+import { isCuteThemeId, normalizeCuteTheme } from './utils/cuteThemes.js'
 import createRunOnce from './utils/runOnce.js'
 import './platform.js'
 
@@ -22,6 +24,8 @@ window.onload = async (event) => {
   }
 
   const mainColor = await window.settings.get('mainColor')
+  const cuteTheme = normalizeCuteTheme(await window.settings.get('cuteTheme'))
+  const cuteActive = isCuteThemeId(cuteTheme)
 
   new HtmlTranslate(document).translate()
   applyBreakHealthEffect(danger, breakHealthMode, mainColor)
@@ -57,10 +61,27 @@ window.onload = async (event) => {
   const postponeElement = document.querySelector('#postpone')
   const closeElement = document.querySelector('#close')
   const manualFinishElement = document.querySelector('#finish')
-  document.body.classList.add(mainColor.substring(1))
-  document.body.style.backgroundColor = backgroundColor
-  applyBreakBackground(extras)
-  await applyBreakExtras(extras)
+  let cuteView = null
+  if (cuteActive) {
+    document.documentElement.style.backgroundColor = 'transparent'
+    document.body.style.backgroundColor = 'transparent'
+    cuteView = await initCuteBreak({
+      kind: 'long',
+      themeId: cuteTheme,
+      idea,
+      started,
+      duration,
+      extras,
+      strictMode,
+      postpone,
+      postponePercent
+    })
+  } else {
+    document.body.classList.add(mainColor.substring(1))
+    document.body.style.backgroundColor = backgroundColor
+    applyBreakBackground(extras)
+    await applyBreakExtras(extras)
+  }
 
   document.querySelectorAll('.tiptext').forEach(async tt => {
     const keyboardShortcut = await window.settings.get('endBreakShortcut')
@@ -110,10 +131,17 @@ window.onload = async (event) => {
       }
     }
   }, 100)
+  if (cuteView) {
+    // Keep the cute timer/progress in sync with the same clock as the native view.
+    setInterval(() => {
+      if (cuteView) cuteView.update(Date.now() - started, manualAwaiting)
+    }, 100)
+  }
 
   window.breaks.onEnterManualAwait(async (which) => {
     if (which !== 'break' || manualAwaiting) return
     manualAwaiting = true
+    if (cuteView) cuteView.enterManualAwaiting()
     progress.value = 0
     progressTime.classList.remove('hidden')
     postponeElement.classList.add('hidden')

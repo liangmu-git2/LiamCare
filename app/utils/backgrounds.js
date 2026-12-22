@@ -9,15 +9,15 @@ export const BUILTIN_BACKGROUNDS = [
 ]
 
 export const BACKGROUND_CHOICES = [
-  'random', 'custom', 'none', ...BUILTIN_BACKGROUNDS.map(background => background.id)
+  'theme', 'random', 'custom', 'none', ...BUILTIN_BACKGROUNDS.map(background => background.id)
 ]
 
 // Resolves the `breakBackground` setting into either:
-//   - null            classic theme colour (no background image)
+//   - null            use the active theme colour (cute theme artwork or classic colour)
 //   - 'custom'        user supplied image
 //   - a built-in id   one of BUILTIN_BACKGROUNDS
 export function resolveBackgroundChoice (selected, random = Math.random) {
-  if (selected === 'none') return null
+  if (selected === 'none' || selected === 'theme') return null
   if (selected === 'custom') return 'custom'
   if (!BACKGROUND_CHOICES.includes(selected) || selected === 'random') {
     const index = Math.floor(random() * BUILTIN_BACKGROUNDS.length)

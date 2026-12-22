@@ -18,7 +18,8 @@ export default {
   meetingDetectionInterval: 3000,
   fullscreenPauseEnabled: true,
   fullscreenDetectionInterval: 3000,
-  breakBackground: 'random',
+  breakBackground: 'theme',
+  cuteTheme: 'mochi',
   breathingGuideEnabled: true,
   healthTipsEnabled: true,
   statsDate: '',
@@ -106,5 +107,6 @@ export default {
   longBreakManualFinish: false,
   breakHealthMode: false,
   openAtLogin: false,
-  _migratedOpenAtLogin: false
+  _migratedOpenAtLogin: false,
+  _migratedCuteTheme: false
 }
