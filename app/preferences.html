@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title data-i18next="preferences.title"></title>
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'">
+  <meta http-equiv="X-Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'">
+  <link rel="stylesheet" type="text/css" href="css/normalize.css">
+  <link rel="stylesheet" type="text/css" href="css/commons.css">
+  <link rel="stylesheet" type="text/css" href="css/color-scheme.css">
+  <link rel="stylesheet" type="text/css" href="css/preferences.css">
+</head>
+
+<body>
+  <nav class="navigation">
+    <a href="#" class="active" data-section="settings">
+      <div>
+        <img src="images/preferences/settings.svg">
+        <span data-i18next="preferences.nav.settings"></span>
+      </div>
+    </a>
+    <a href="#" data-section="schedule">
+      <div>
+        <img src="images/preferences/schedule.svg">
+        <span data-i18next="preferences.nav.schedule"></span>
+      </div>
+    </a>
+    <a href="#" data-section="theme">
+      <div>
+        <img src="images/preferences/theme.svg">
+        <span data-i18next="preferences.nav.theme"></span>
+      </div>
+    </a>
+    <a href="#" data-section="about">
+      <div>
+        <img src="images/preferences/about.svg">
+        <span data-i18next="preferences.nav.about"></span>
+      </div>
+    </a>
+  </nav>
+
+  <div class="settings">
+    <div class="settings-grid">
+      <section class="pref-card settings-main-card">
+        <h3 class="card-title" data-i18next="preferences.settings.groupReminders"></h3>
+        <div class="pref-row">
+          <input type="checkbox" value="openAtLogin" id="openAtLogin">
+          <label data-i18next="preferences.settings.openAtLogin" for="openAtLogin"></label>
+        </div>
+        <div class="pref-row inline-choice-row">
+          <span data-i18next="preferences.settings.showBreaksIn"></span>
+          <input type="radio" value="false" name="fullscreen" id="window">
+          <label data-i18next="preferences.settings.window" for="window"></label>
+          <input type="radio" value="true" name="fullscreen" id="fullscreen">
+          <label data-i18next="preferences.settings.fullscreen" for="fullscreen"></label>
+        </div>
+        <div class="pref-row">
+          <input type="checkbox" value="ideas" id="showIdeas">
+          <label data-i18next="preferences.settings.showIdeas" for="showIdeas"></label>
+        </div>
+        <div class="pref-row break-ideas-row" id="breakIdeasRow">
+          <label data-i18next="preferences.settings.breakIdeas" for="microbreakIdeas"></label>
+          <textarea id="microbreakIdeas" rows="2" spellcheck="false"></textarea>
+          <span class="hint" data-i18next="preferences.settings.breakIdeasHint"></span>
+        </div>
+        <div class="pref-row">
+          <input type="checkbox" value="allScreens" id="allScreens">
+          <label data-i18next="preferences.settings.allScreens" for="allScreens"></label>
+        </div>
+        <div class="pref-row">
+          <input type="checkbox" value="naturalBreaks" id="monitorIdleTime">
+          <label data-i18next="preferences.settings.monitorIdleTime" for="monitorIdleTime"></label>
+        </div>
+        <div class="pref-row">
+          <input type="checkbox" class="negative" value="monitorDnd" id="monitorDnd">
+          <label data-i18next="preferences.settings.monitorDnd" for="monitorDnd"></label>
+        </div>
+        <div class="pref-row field-row">
+          <label data-i18next="preferences.settings.language" for="language"></label>
+          <div class="has-select">
+            <select name="language" id="language">
+              <!--Keep languages in the alphabet order-->
+              <option value="ajp">اللهجة الأردنية</option>
+              <option value="bg">Български</option>
+              <option value="be">Беларуская мова</option>
+              <option value="bn">বাংলা</option>
+              <option value="ca">Català</option>
+              <option value="cs">Čeština</option>
+              <option value="da">Dansk</option>
+              <option value="de">Deutsch</option>
+              <option value="el">Ελληνικά</option>
+              <option value="en">English</option>
+              <option value="eo">Esperanto</option>
+              <option value="es">Español</option>
+              <option value="et">Eesti keel</option>
+              <option value="fa">فارسی</option>
+              <option value="fi">Suomi</option>
+              <option value="fil">Wikang Filipino</option>
+              <option value="fr">Français</option>
+              <option value="gl">Galego</option>
+              <option value="gu">ગુજરાતી</option>
+              <option value="he">עברית</option>
+              <option value="hi">हिन्दी</option>
+              <option value="hu">Magyar</option>
+              <option value="id">Bahasa Indonesia</option>
+              <option value="it">Italiano</option>
+              <option value="ja">日本語</option>
+              <option value="ko">한국어</option>
+              <option value="lt">Lietuvių</option>
+              <option value="lv">Latviešu</option>
+              <option value="mk">Македонски</option>
+              <option value="nb-NO">Bokmål</option>
+              <option value="nl">Nederlands</option>
+              <option value="np">नेपाली</option>
+              <option value="pl">Polski</option>
+              <option value="pt">Português</option>
+              <option value="pt-BR">Brasileiro</option>
+              <option value="pu">ਪੰਜਾਬੀ</option>
+              <option value="ro">Română</option>
+              <option value="ru">Русский</option>
+              <option value="si">සිංහල</option>
+              <option value="sk">Slovenčina</option>
+              <option value="sl">Slovenščina</option>
+              <option value="sr">српски језик</option>
+              <option value="sv">Svenska</option>
+              <option value="ta">தமிழ்</option>
+              <option value="th">ภาษาไทย</option>
+              <option value="tr">Türkçe</option>
+              <option value="uk">Українська</option>
+              <option value="vi">Tiếng Việt</option>
+              <option value="yi">ייִדיש</option>
+              <option value="zh-CN">简体中文</option>
+              <option value="zh-TW">正體中文</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div class="settings-col">
+        <section class="pref-card">
+          <h3 class="card-title" data-i18next="preferences.settings.groupFocus"></h3>
+          <div class="pref-row">
+            <input type="checkbox" value="meetingDetectionEnabled" id="meetingDetectionEnabled">
+            <label data-i18next="preferences.settings.meetingDetectionEnabled" for="meetingDetectionEnabled"></label>
+          </div>
+          <div class="pref-row">
+            <input type="checkbox" value="fullscreenPauseEnabled" id="fullscreenPauseEnabled">
+            <label data-i18next="preferences.settings.fullscreenPauseEnabled" for="fullscreenPauseEnabled"></label>
+          </div>
+          <div class="pref-row">
+            <input type="checkbox" value="lunchBreakEnabled" id="lunchBreakEnabled">
+            <label data-i18next="preferences.settings.lunchBreakEnabled" for="lunchBreakEnabled"></label>
+            <span class="lunch-range" id="lunchRange">
+              <input type="time" id="lunchBreakStart">
+              <span>–</span>
+              <input type="time" id="lunchBreakEnd">
+            </span>
+          </div>
+          <div class="pref-row">
+            <input type="checkbox" value="breathingGuideEnabled" id="breathingGuideEnabled">
+            <label data-i18next="preferences.settings.breathingGuideEnabled" for="breathingGuideEnabled"></label>
+          </div>
+          <div class="pref-row">
+            <input type="checkbox" value="healthTipsEnabled" id="healthTipsEnabled">
+            <label data-i18next="preferences.settings.healthTipsEnabled" for="healthTipsEnabled"></label>
+          </div>
+        </section>
+
+        <section class="pref-card stats-pref-card">
+          <h3 class="card-title" data-i18next="preferences.settings.statsTitle"></h3>
+          <div class="stats-card">
+            <div class="stats-items">
+              <div class="stats-item">
+                <strong id="statsTodayCount">0</strong>
+                <span data-i18next="preferences.settings.statsToday"></span>
+              </div>
+              <div class="stats-item">
+                <strong id="statsTodayActive">0</strong>
+                <span data-i18next="preferences.settings.statsActive"></span>
+              </div>
+              <div class="stats-item">
+                <strong id="statsStreak">0</strong>
+                <span data-i18next="preferences.settings.statsStreak"></span>
+              </div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button id="restoreDefaults" type="button" data-i18next="preferences.settings.restoreDefaults"></button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div class="schedule hidden">
+    <div class="schedule-grid">
+      <section class="pref-card schedule-card">
+        <h3 class="card-title" data-i18next="preferences.schedule.miniBreaks"></h3>
+        <p class="card-desc" data-i18next="preferences.schedule.miniBreaksInfo"></p>
+        <div class="pref-row">
+          <input type="checkbox" class="enabletype" value="microbreak" id="enableMiniBreaks">
+          <label data-i18next="preferences.schedule.enableMiniBreaks" for="enableMiniBreaks"></label>
+        </div>
+        <div class="pref-row range-row">
+          <label data-i18next="preferences.schedule.breakFor" data-same-width-label for="miniBreakFor"></label>
+          <input type="range" min="10" max="600" step="10" list="tickmarksMiniBreakFor" name="microbreakDuration"
+            data-divisor="1000" id="miniBreakFor">
+          <datalist id="tickmarksMiniBreakFor">
+            <option value="10"></option>
+            <option value="20"></option>
+            <option value="30"></option>
+            <option value="40"></option>
+            <option value="50"></option>
+            <option value="60"></option>
+            <option value="80"></option>
+            <option value="120"></option>
+            <option value="180"></option>
+            <option value="240"></option>
+            <option value="300"></option>
+            <option value="360"></option>
+            <option value="420"></option>
+            <option value="480"></option>
+            <option value="540"></option>
+            <option value="600"></option>
+          </datalist>
+          <output data-unit="seconds"></output>
+        </div>
+        <div class="pref-row range-row">
+          <label data-i18next="preferences.schedule.every" data-same-width-label for="miniBreakEvery"></label>
+          <input type="range" min="5" max="65" step="5" list="tickmarksMiniBreakEvery" name="microbreakInterval"
+            data-divisor="60000" id="miniBreakEvery">
+          <datalist id="tickmarksMiniBreakEvery">
+            <option value="10"></option>
+            <option value="20"></option>
+            <option value="30"></option>
+            <option value="40"></option>
+            <option value="50"></option>
+            <option value="60"></option>
+          </datalist>
+          <output data-unit="minutes"></output>
+        </div>
+        <div class="pref-row">
+          <input type="checkbox" value="microbreakNotification" id="showNotificationBeforeMiniBreak">
+          <label data-i18next="preferences.schedule.showNotificationBeforeMiniBreak"
+            for="showNotificationBeforeMiniBreak"></label>
+        </div>
+        <div class="pref-row">
+          <input type="checkbox" value="microbreakPostpone" id="enablePostponeMini">
+          <label data-i18next="preferences.schedule.enablePostponeMini" for="enablePostponeMini"></label>
+        </div>
+      </section>
+
+      <section class="pref-card schedule-card">
+        <h3 class="card-title" data-i18next="preferences.schedule.longBreaks"></h3>
+        <p class="card-desc" data-i18next="preferences.schedule.longBreaksInfo"></p>
+        <div class="pref-row">
+          <input type="checkbox" class="enabletype" value="break" id="enableLongBreaks">
+          <label data-i18next="preferences.schedule.enableLongBreaks" for="enableLongBreaks"></label>
+        </div>
+        <div class="pref-row range-row">
+          <label data-i18next="preferences.schedule.breakFor" data-same-width-label for="longBreakFor"></label>
+          <input type="range" min="1" max="60" step="1" list="tickmarksLongBreakFor" name="breakDuration"
+            data-divisor="60000" id="longBreakFor">
+          <datalist id="tickmarksLongBreakFor">
+            <option value="10"></option>
+            <option value="20"></option>
+            <option value="30"></option>
+            <option value="40"></option>
+            <option value="50"></option>
+          </datalist>
+          <output data-unit="minutes"></output>
+        </div>
+        <div class="pref-row range-row">
+          <label data-i18next="preferences.schedule.every" data-same-width-label for="longBreakEvery"></label>
+          <input type="range" min="1" max="30" step="1" list="tickmarksLongBreakEvery" name="breakInterval" data-divisor="1"
+            id="longBreakEvery">
+          <datalist id="tickmarksLongBreakEvery">
+            <option value="5"></option>
+            <option value="10"></option>
+            <option value="15"></option>
+            <option value="20"></option>
+            <option value="25"></option>
+            <option value="30"></option>
+          </datalist>
+          <output data-unit="minutes"></output>
+        </div>
+        <div class="pref-row">
+          <input type="checkbox" value="breakNotification" id="showNotificationBeforeLongBreak">
+          <label data-i18next="preferences.schedule.showNotificationBeforeLongBreak"
+            for="showNotificationBeforeLongBreak"></label>
+        </div>
+        <div class="pref-row">
+          <input type="checkbox" value="breakPostpone" id="enablePostponeLong">
+          <label data-i18next="preferences.schedule.enablePostponeLong" for="enablePostponeLong"></label>
+        </div>
+      </section>
+
+      <section class="pref-card schedule-card" data-strict-mode>
+        <h3 class="card-title" data-i18next="preferences.schedule.strictMode"></h3>
+        <p class="card-desc" data-i18next="preferences.schedule.strictModeInfo"></p>
+        <div class="pref-row">
+          <input type="checkbox" value="microbreakStrictMode" id="enableStrictMini">
+          <label data-i18next="preferences.schedule.enableStrictMini" for="enableStrictMini"></label>
+        </div>
+        <div class="pref-row">
+          <input type="checkbox" value="breakStrictMode" id="enableStrictLong">
+          <label data-i18next="preferences.schedule.enableStrictLong" for="enableStrictLong"></label>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="theme hidden">
+    <div class="theme-grid">
+      <section class="pref-card theme-card">
+        <h3 class="card-title" data-i18next="preferences.theme.appearance"></h3>
+        <div class="appearance-grid">
+          <div class="appearance">
+            <input type="radio" value="#478484" name="mainColor" id="greenClouds">
+            <label data-i18next="preferences.theme.greenClouds" for="greenClouds"></label>
+          </div>
+          <div class="appearance">
+            <input type="radio" value="#633738" name="mainColor" id="autumnBeBlessed">
+            <label data-i18next="preferences.theme.autumnBeBlessed" for="autumnBeBlessed"></label>
+          </div>
+          <div class="appearance">
+            <input type="radio" value="#ffffff" name="mainColor" id="snowWhite">
+            <label data-i18next="preferences.theme.snowWhite" for="snowWhite"></label>
+          </div>
+          <div class="appearance">
+            <input type="radio" value="#1D1F21" name="mainColor" id="graphiteCrystal">
+            <label data-i18next="preferences.theme.graphiteCrystal" for="graphiteCrystal"></label>
+          </div>
+          <div class="appearance">
+            <input type="radio" value="#A49898" name="mainColor" id="coffeeKisses">
+            <label data-i18next="preferences.theme.coffeeKisses" for="coffeeKisses"></label>
+          </div>
+          <div class="appearance">
+            <input type="radio" value="#567890" name="mainColor" id="morningSwim">
+            <label data-i18next="preferences.theme.morningSwim" for="morningSwim"></label>
+          </div>
+        </div>
+        <div class="pref-row">
+          <input type="checkbox" value="transparentMode" id="enableTransparency">
+          <label data-i18next="preferences.theme.transparentMode" for="enableTransparency"></label>
+        </div>
+      </section>
+
+      <section class="pref-card theme-card">
+        <h3 class="card-title" data-i18next="preferences.theme.sounds"></h3>
+        <div class="pref-row">
+          <input type="checkbox" class="negative" value="silentNotifications" id="enableSounds">
+          <label data-i18next="preferences.theme.enableSounds" for="enableSounds"></label>
+        </div>
+        <div class="sound-grid">
+          <div class="sounds">
+            <input type="radio" value="crystal-glass" name="longBreakAudio" id="crystalGlass">
+            <label data-i18next="preferences.theme.crystalGlass" for="crystalGlass"></label>
+            <img src="images/preferences/speaker.png" data-has-dark-version alt="Play sound">
+          </div>
+          <div class="sounds">
+            <input type="radio" value="wind-chime" name="longBreakAudio" id="windChime">
+            <label data-i18next="preferences.theme.windChime" for="windChime"></label>
+            <img src="images/preferences/speaker.png" data-has-dark-version alt="Play sound">
+          </div>
+          <div class="sounds">
+            <input type="radio" value="tic-toc" name="longBreakAudio" id="ticToc">
+            <label data-i18next="preferences.theme.ticToc" for="ticToc"></label>
+            <img src="images/preferences/speaker.png" data-has-dark-version alt="Play sound">
+          </div>
+          <div class="sounds">
+            <input type="radio" value="reverie" name="longBreakAudio" id="reverie">
+            <label data-i18next="preferences.theme.reverie" for="reverie"></label>
+            <img src="images/preferences/speaker.png" data-has-dark-version alt="Play sound">
+          </div>
+        </div>
+      </section>
+
+      <section class="pref-card theme-card">
+        <h3 class="card-title" data-i18next="preferences.theme.trayIcon"></h3>
+        <div class="tray-select-row">
+          <div class="has-select">
+            <select name="trayIconStyle" id="trayIconStyle">
+              <option value="default" data-i18next="preferences.theme.trayIconStyleDefault"></option>
+              <option value="time" data-i18next="preferences.theme.trayIconStyleTime"></option>
+              <option value="progress" data-i18next="preferences.theme.trayIconStyleProgress"></option>
+            </select>
+          </div>
+        </div>
+        <div class="tray-inline-choices">
+          <div>
+            <input type="radio" value="false" name="useMonochromeTrayIcon" id="colour">
+            <label data-i18next="preferences.theme.colour" for="colour"></label>
+          </div>
+          <div>
+            <input type="radio" value="true" name="useMonochromeTrayIcon" id="monochrome">
+            <label data-i18next="preferences.theme.monochrome" for="monochrome"></label>
+          </div>
+        </div>
+      </section>
+
+      <section class="pref-card theme-bg-section">
+        <h3 class="card-title theme-bg-heading" data-i18next="preferences.theme.background"></h3>
+        <div class="bg-grid">
+          <label class="bg-option">
+            <input type="radio" name="breakBackground" value="random" id="bgRandom">
+            <span class="bg-thumb bg-thumb-random"></span>
+            <span class="bg-name" data-i18next="preferences.theme.bgRandom"></span>
+          </label>
+          <label class="bg-option">
+            <input type="radio" name="breakBackground" value="misty-mountains" id="bgMistyMountains">
+            <img class="bg-thumb" src="images/backgrounds/misty-mountains.jpg" alt="">
+            <span class="bg-name" data-i18next="preferences.theme.bgMistyMountains"></span>
+          </label>
+          <label class="bg-option">
+            <input type="radio" name="breakBackground" value="bamboo-forest" id="bgBambooForest">
+            <img class="bg-thumb" src="images/backgrounds/bamboo-forest.jpg" alt="">
+            <span class="bg-name" data-i18next="preferences.theme.bgBambooForest"></span>
+          </label>
+          <label class="bg-option">
+            <input type="radio" name="breakBackground" value="river-dusk" id="bgRiverDusk">
+            <img class="bg-thumb" src="images/backgrounds/river-dusk.jpg" alt="">
+            <span class="bg-name" data-i18next="preferences.theme.bgRiverDusk"></span>
+          </label>
+          <label class="bg-option">
+            <input type="radio" name="breakBackground" value="starry-night" id="bgStarryNight">
+            <img class="bg-thumb" src="images/backgrounds/starry-night.jpg" alt="">
+            <span class="bg-name" data-i18next="preferences.theme.bgStarryNight"></span>
+          </label>
+          <label class="bg-option">
+            <input type="radio" name="breakBackground" value="green-forest" id="bgGreenForest">
+            <img class="bg-thumb" src="images/backgrounds/green-forest.jpg" alt="">
+            <span class="bg-name" data-i18next="preferences.theme.bgGreenForest"></span>
+          </label>
+          <label class="bg-option">
+            <input type="radio" name="breakBackground" value="warm-sand" id="bgWarmSand">
+            <img class="bg-thumb" src="images/backgrounds/warm-sand.jpg" alt="">
+            <span class="bg-name" data-i18next="preferences.theme.bgWarmSand"></span>
+          </label>
+          <label class="bg-option">
+            <input type="radio" name="breakBackground" value="custom" id="bgCustom">
+            <span class="bg-thumb bg-thumb-custom">
+              <img id="customBackgroundThumb" class="hidden" alt="">
+              <span class="bg-plus">+</span>
+            </span>
+            <span class="bg-name" data-i18next="preferences.theme.bgCustom"></span>
+          </label>
+          <label class="bg-option">
+            <input type="radio" name="breakBackground" value="none" id="bgNone">
+            <span class="bg-thumb bg-thumb-none"></span>
+            <span class="bg-name" data-i18next="preferences.theme.bgNone"></span>
+          </label>
+        </div>
+        <div class="bg-actions">
+          <button type="button" id="chooseCustomBackground" data-i18next="preferences.theme.bgChooseCustom"></button>
+          <span class="hint" data-i18next="preferences.theme.bgHint"></span>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="about hidden">
+    <div class="pref-card about-card">
+      <div class="about-brand">
+        <div class="about-logo">
+          <img src="images/liamcare.svg" data-has-dark-version alt="LiamCare logo">
+          <span>LiamCare</span>
+        </div>
+        <span class="about-tagline" data-i18next="preferences.about.tagline"></span>
+      </div>
+      <div class="about-info">
+        <div class="about-row about-version">
+          <span data-i18next="preferences.about.version"></span>
+          <span class="version"></span>
+        </div>
+        <div class="debug">
+          <div class="hidden">
+            <p id="to-copy">
+              breakPlanner: {reference: <span id="reference"></span>,
+              timeleft: <span id="timeleft"></span>,
+              breakNumber: <span id="breakNumber"></span>,
+              postponesNumber: <span id="postponesNumber"></span>,
+              Do Not Disturb: <span id="donotdisturb"></span>}
+              <br />
+              <span data-preferences-file>
+              settingsFile: <a href="" class="file" id="settingsfile"></a>
+              <br />
+              imagesFolder: <a href="" class="file" id="imagesfolder"></a>
+              <br />
+              </span>
+              logsFile: <a href="" class="file" id="logsfile"></a>
+              <br />Node.js: <span id="node"></span>,
+              Chromium: <span id="chrome"></span>,
+              Electron: <span id="electron"></span>
+              <br />OS: <span id="platform"></span><span class="linux-hidden darwin-hidden">,
+                Windows Store: <span id="windowsStore"></span>,
+                Windows Portable: <span id="windowsPortable"></span></span>
+            </p>
+            <p>
+              <button>copy to clipboard</button>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+<script type="module" src="./preferences-renderer.js"></script>
+</html>
