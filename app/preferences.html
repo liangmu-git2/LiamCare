@@ -151,15 +151,6 @@
             <label data-i18next="preferences.settings.fullscreenPauseEnabled" for="fullscreenPauseEnabled"></label>
           </div>
           <div class="pref-row">
-            <input type="checkbox" value="lunchBreakEnabled" id="lunchBreakEnabled">
-            <label data-i18next="preferences.settings.lunchBreakEnabled" for="lunchBreakEnabled"></label>
-            <span class="lunch-range" id="lunchRange">
-              <input type="time" id="lunchBreakStart">
-              <span>–</span>
-              <input type="time" id="lunchBreakEnd">
-            </span>
-          </div>
-          <div class="pref-row">
             <input type="checkbox" value="breathingGuideEnabled" id="breathingGuideEnabled">
             <label data-i18next="preferences.settings.breathingGuideEnabled" for="breathingGuideEnabled"></label>
           </div>
@@ -197,6 +188,43 @@
 
   <div class="schedule hidden">
     <div class="schedule-grid">
+      <section class="pref-card schedule-card work-time-card">
+        <h3 class="card-title" data-i18next="preferences.schedule.workTime"></h3>
+        <p class="card-desc" data-i18next="preferences.schedule.workTimeInfo"></p>
+        <div class="work-time-layout">
+          <div class="work-time-controls">
+            <div class="pref-row">
+              <input type="checkbox" value="workHoursEnabled" id="workHoursEnabled">
+              <label data-i18next="preferences.schedule.workHoursEnabled" for="workHoursEnabled"></label>
+            </div>
+            <div class="work-time-row">
+              <label data-i18next="preferences.schedule.workStart" for="workHoursStart"></label>
+              <input type="time" id="workHoursStart">
+              <span class="work-time-sep">–</span>
+              <label data-i18next="preferences.schedule.workEnd" for="workHoursEnd"></label>
+              <input type="time" id="workHoursEnd">
+            </div>
+            <div class="pref-row work-lunch-row">
+              <input type="checkbox" value="lunchBreakEnabled" id="lunchBreakEnabled">
+              <label data-i18next="preferences.settings.lunchBreakEnabled" for="lunchBreakEnabled"></label>
+              <span class="lunch-range" id="lunchRange">
+                <input type="time" id="lunchBreakStart">
+                <span>–</span>
+                <input type="time" id="lunchBreakEnd">
+              </span>
+            </div>
+            <p class="hint work-time-hint" data-i18next="preferences.schedule.workTimeHint"></p>
+            <p class="hint work-time-validation hidden" id="workTimeValidation" role="alert"></p>
+          </div>
+          <div class="work-time-preview" id="workTimePreview">
+            <div class="work-preview-head">
+              <strong data-i18next="preferences.schedule.workPreviewTitle"></strong>
+              <span class="work-preview-meta" id="workPreviewMeta"></span>
+            </div>
+            <div class="work-preview-segments" id="workPreviewSegments"></div>
+          </div>
+        </div>
+      </section>
       <section class="pref-card schedule-card">
         <h3 class="card-title" data-i18next="preferences.schedule.miniBreaks"></h3>
         <p class="card-desc" data-i18next="preferences.schedule.miniBreaksInfo"></p>

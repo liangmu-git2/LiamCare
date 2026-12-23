@@ -1,5 +1,6 @@
 import { CUTE_FACES, CUTE_THEMES, isCuteThemeId, normalizeCuteTheme } from './utils/cuteThemes.js'
 import { setSameWidths } from './utils/sameWidths.js'
+import { buildWorkSchedulePreview, formatMinutes, isValidTimeRange } from './utils/workSchedule.js'
 import HtmlTranslate from './utils/htmlTranslate.js'
 
 import './platform.js'
@@ -317,22 +318,6 @@ window.onload = async (e) => {
     }
   }
 
-  const lunchToggle = document.querySelector('#lunchBreakEnabled')
-  const lunchRange = document.querySelector('#lunchRange')
-  const lunchStartInput = document.querySelector('#lunchBreakStart')
-  const lunchEndInput = document.querySelector('#lunchBreakEnd')
-  lunchStartInput.value = settings.lunchBreakStart || '12:00'
-  lunchEndInput.value = settings.lunchBreakEnd || '13:30'
-  const toggleLunchRange = () => {
-    lunchRange.classList.toggle('hidden', !lunchToggle.checked)
-  }
-  toggleLunchRange()
-  if (!eventsAttached) {
-    lunchToggle.addEventListener('change', toggleLunchRange)
-    lunchStartInput.onchange = () => window.settings.saveSettings('lunchBreakStart', lunchStartInput.value)
-    lunchEndInput.onchange = () => window.settings.saveSettings('lunchBreakEnd', lunchEndInput.value)
-  }
-
   const refreshStats = async () => {
     const stats = await window.stretchly.getBreakStats()
     document.querySelector('#statsTodayCount').textContent = stats.todayCount
@@ -380,6 +365,8 @@ window.onload = async (e) => {
     }
   })
 
+  await initWorkSchedule(settings)
+
   document.querySelectorAll('.sounds img').forEach(preview => {
     if (!eventsAttached) {
       preview.onclick = (event) =>
@@ -410,6 +397,196 @@ window.onload = async (e) => {
   })
 
   document.querySelector('.version').innerHTML = await window.stretchly.getVersion()
+
+  async function initWorkSchedule (settings) {
+    const workHoursToggle = document.querySelector('#workHoursEnabled')
+    const workHoursStartInput = document.querySelector('#workHoursStart')
+    const workHoursEndInput = document.querySelector('#workHoursEnd')
+    const lunchToggle = document.querySelector('#lunchBreakEnabled')
+    const lunchRange = document.querySelector('#lunchRange')
+    const lunchStartInput = document.querySelector('#lunchBreakStart')
+    const lunchEndInput = document.querySelector('#lunchBreakEnd')
+    const previewMeta = document.querySelector('#workPreviewMeta')
+    const previewSegments = document.querySelector('#workPreviewSegments')
+    const validation = document.querySelector('#workTimeValidation')
+    const miniBreakEveryInput = document.querySelector('#miniBreakEvery')
+    const miniBreakForInput = document.querySelector('#miniBreakFor')
+
+    if (!workHoursToggle || !workHoursStartInput || !workHoursEndInput || !previewSegments) return
+
+    workHoursStartInput.value = settings.workHoursStart || '09:00'
+    workHoursEndInput.value = settings.workHoursEnd || '18:00'
+    lunchStartInput.value = settings.lunchBreakStart || '12:00'
+    lunchEndInput.value = settings.lunchBreakEnd || '13:30'
+
+    const syncInputStates = () => {
+      const workDisabled = !workHoursToggle.checked
+      workHoursStartInput.disabled = workDisabled
+      workHoursEndInput.disabled = workDisabled
+      lunchRange.classList.toggle('hidden', !lunchToggle.checked)
+      lunchStartInput.disabled = !lunchToggle.checked
+      lunchEndInput.disabled = !lunchToggle.checked
+    }
+
+    const readState = () => buildWorkSchedulePreview({
+      workHoursEnabled: workHoursToggle.checked,
+      workStart: workHoursStartInput.value,
+      workEnd: workHoursEndInput.value,
+      lunchBreakEnabled: lunchToggle.checked,
+      lunchStart: lunchStartInput.value,
+      lunchEnd: lunchEndInput.value,
+      intervalMinutes: Number(miniBreakEveryInput.value),
+      breakSeconds: Number(miniBreakForInput.value)
+    })
+
+    const setValidation = async (key) => {
+      if (!key) {
+        validation.textContent = ''
+        validation.classList.add('hidden')
+        return
+      }
+      validation.textContent = await window.i18next.t(key)
+      validation.classList.remove('hidden')
+    }
+
+    async function renderWorkSchedulePreview () {
+      const state = readState()
+      previewSegments.replaceChildren()
+      previewMeta.textContent = ''
+
+      if (!state.valid) {
+        const errorKey = state.error === 'lunch-range'
+          ? 'preferences.schedule.lunchRangeError'
+          : 'preferences.schedule.workRangeError'
+        await setValidation(errorKey)
+        const error = document.createElement('p')
+        error.className = 'work-preview-empty'
+        error.textContent = await window.i18next.t(errorKey)
+        previewSegments.appendChild(error)
+        return state
+      }
+
+      await setValidation('')
+
+      if (!state.enabled) {
+        const empty = document.createElement('p')
+        empty.className = 'work-preview-empty'
+        empty.textContent = await window.i18next.t('preferences.schedule.workPreviewEmpty')
+        previewSegments.appendChild(empty)
+        return state
+      }
+
+      previewMeta.textContent = state.breakSeconds >= 60
+        ? await window.i18next.t('preferences.schedule.workPreviewCycle', {
+          interval: state.intervalMinutes,
+          duration: state.breakMinutes
+        })
+        : await window.i18next.t('preferences.schedule.workPreviewCycleSeconds', {
+          interval: state.intervalMinutes,
+          duration: state.breakSeconds
+        })
+
+      const labels = {
+        morning: await window.i18next.t('preferences.schedule.morning'),
+        afternoon: await window.i18next.t('preferences.schedule.afternoon'),
+        work: await window.i18next.t('preferences.schedule.wholeDay')
+      }
+      const noBreaksLabel = await window.i18next.t('preferences.schedule.noBreaks')
+
+      state.segments.forEach(segment => {
+        const card = document.createElement('div')
+        card.className = 'work-preview-segment'
+
+        const head = document.createElement('div')
+        head.className = 'work-preview-segment-head'
+
+        const title = document.createElement('span')
+        title.className = 'work-preview-segment-title'
+        title.textContent = labels[segment.id] || labels.work
+
+        const windowLabel = document.createElement('span')
+        windowLabel.className = 'work-preview-segment-window'
+        windowLabel.textContent = `${formatMinutes(segment.start)}–${formatMinutes(segment.end)}`
+
+        head.append(title, windowLabel)
+        card.appendChild(head)
+
+        if (segment.breaks.length === 0) {
+          const empty = document.createElement('p')
+          empty.className = 'work-preview-empty'
+          empty.textContent = noBreaksLabel
+          card.appendChild(empty)
+        } else {
+          const chips = document.createElement('div')
+          chips.className = 'work-break-chips'
+          segment.breaks.forEach(item => {
+            const chip = document.createElement('span')
+            chip.className = 'work-break-chip'
+            chip.textContent = formatMinutes(item.start)
+            chips.appendChild(chip)
+          })
+          card.appendChild(chips)
+        }
+
+        previewSegments.appendChild(card)
+      })
+
+      if (state.segments.length === 0) {
+        const empty = document.createElement('p')
+        empty.className = 'work-preview-empty'
+        empty.textContent = noBreaksLabel
+        previewSegments.appendChild(empty)
+      }
+
+      if (state.lunch) {
+        const lunchNote = document.createElement('p')
+        lunchNote.className = 'work-preview-lunch'
+        lunchNote.textContent = await window.i18next.t('preferences.schedule.lunchQuiet', {
+          start: formatMinutes(state.lunch.start),
+          end: formatMinutes(state.lunch.end)
+        })
+        previewSegments.appendChild(lunchNote)
+      }
+
+      return state
+    }
+
+    const saveWorkTimeIfValid = async () => {
+      await renderWorkSchedulePreview()
+      if (!workHoursToggle.checked) return
+      if (!isValidTimeRange(workHoursStartInput.value, workHoursEndInput.value)) return
+      window.settings.saveSettings('workHoursStart', workHoursStartInput.value)
+      window.settings.saveSettings('workHoursEnd', workHoursEndInput.value)
+    }
+
+    const saveLunchIfValid = async () => {
+      await renderWorkSchedulePreview()
+      if (!lunchToggle.checked) return
+      if (!isValidTimeRange(lunchStartInput.value, lunchEndInput.value)) return
+      window.settings.saveSettings('lunchBreakStart', lunchStartInput.value)
+      window.settings.saveSettings('lunchBreakEnd', lunchEndInput.value)
+    }
+
+    if (!eventsAttached) {
+      workHoursToggle.addEventListener('change', () => {
+        syncInputStates()
+        renderWorkSchedulePreview()
+      })
+      lunchToggle.addEventListener('change', () => {
+        syncInputStates()
+        renderWorkSchedulePreview()
+      })
+      workHoursStartInput.addEventListener('change', saveWorkTimeIfValid)
+      workHoursEndInput.addEventListener('change', saveWorkTimeIfValid)
+      lunchStartInput.addEventListener('change', saveLunchIfValid)
+      lunchEndInput.addEventListener('change', saveLunchIfValid)
+      miniBreakEveryInput.addEventListener('input', renderWorkSchedulePreview)
+      miniBreakForInput.addEventListener('input', renderWorkSchedulePreview)
+    }
+
+    syncInputStates()
+    await renderWorkSchedulePreview()
+  }
 
   function realBreakInterval () {
     const microbreakInterval = document.querySelector('#miniBreakEvery').value * 1

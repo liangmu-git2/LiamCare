@@ -3,11 +3,11 @@ import defaultMicrobreakIdeas from './defaultMicrobreakIdeas.js'
 import { insideFlatpak, insideWindowsStore, insideSnap, insideWindowsPortable } from './utils.js'
 
 export default {
-  microbreakDuration: 20000,
-  microbreakInterval: 600000,
+  microbreakDuration: 120000,
+  microbreakInterval: 2700000,
   breakDuration: 300000,
   breakInterval: 2,
-  workHoursEnabled: false,
+  workHoursEnabled: true,
   workHoursStart: '09:00',
   workHoursEnd: '18:00',
   workHoursDays: [1, 2, 3, 4, 5],

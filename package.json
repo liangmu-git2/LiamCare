@@ -1,7 +1,7 @@
 {
   "name": "liamcare",
   "productName": "LiamCare",
-  "version": "1.22.1",
+  "version": "1.23.0",
   "description": "LiamCare - a caring break time reminder app",
   "main": "app/main.js",
   "type": "module",

@@ -1654,7 +1654,8 @@ ipcMain.on('save-setting', function (event, key, value) {
   }
 
   if (key === 'lunchBreakEnabled' || key === 'lunchBreakStart' || key === 'lunchBreakEnd' ||
-    key === 'workHoursEnabled' || key === 'workHoursStart' || key === 'workHoursEnd' || key === 'workHoursDays') {
+    key === 'workHoursEnabled' || key === 'workHoursStart' || key === 'workHoursEnd' || key === 'workHoursDays' ||
+    key === 'microbreakInterval' || key === 'microbreakDuration') {
     rescheduleForWorkHoursChange()
   }
 
